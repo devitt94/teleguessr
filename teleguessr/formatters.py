@@ -265,13 +265,20 @@ def format_signed_amount(amount: float) -> str:
 def format_odds_message(
     back_odds: dict[str, FractionalOdds],
     market_type: MarketType = MarketType.WINNER,
+    scores: dict[str, int] | None = None,
 ) -> str:
     if not back_odds:
         return "Odds are not available."
 
+    if scores is None:
+        scores = {}
+
     odds_message = f"*Market Type: {market_type.value}*\n"
     for player, odds in back_odds.items():
-        odds_message += f"- {player}: *{odds.formatted}*\n"
+        score = scores.get(player)
+        score_info = f" ({score})" if score is not None else ""
+        odds_message += f"- {player}{score_info}: *{odds.formatted}*\n"
+
     odds_message += "\n"
     return odds_message
 

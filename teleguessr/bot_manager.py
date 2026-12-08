@@ -460,6 +460,7 @@ class BotManager:
             f"Odds predictions generated\n\n{odds_df}\\n\nOverrounds: Back - {back_overround:.2%}, Lay - {lay_overround:.2%}"
         )
         odds_message = ""
+        scores = self.league_state.get_leaderboard_data()["scores"]
         for market_type, bet_type, field in market_cols:
             self.bet_manager.update_odds(
                 round_num=self.league_state.current_round_num,
@@ -472,6 +473,7 @@ class BotManager:
                 odds_message += formatters.format_odds_message(
                     all_odds[field],
                     market_type=market_type,
+                    scores=scores,
                 )
 
         self.bet_manager.suspend_betting()
@@ -1167,6 +1169,7 @@ class BotManager:
     @command_handler(league_in_progress=True)
     async def odds_handler(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         odds_message = "📊 Current Odds:\n\n"
+        scores = self.league_state.get_leaderboard_data()["scores"]
         for market in MarketType:
             latest_back_odds = self.bet_manager.get_latest_odds(
                 league_round=self.league_state.current_round_num, market_type=market
@@ -1176,7 +1179,9 @@ class BotManager:
                 logger.warning(f"No odds for {market=}")
                 continue
 
-            odds_message += formatters.format_odds_message(latest_back_odds, market)
+            odds_message += formatters.format_odds_message(
+                latest_back_odds, market, scores
+            )
 
         odds_message += "DM me with /bet to place your bets!"
         odds_message += "\n Use /position to check your current betting position."
