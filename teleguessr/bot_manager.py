@@ -1704,8 +1704,9 @@ class BotManager:
         update: Update,
         context: ContextTypes.DEFAULT_TYPE,
     ):
+        round_number = self.league_state.current_round_num
         challenge_settings = self.challenge_settings_generator(
-            self.league_state.current_round_num - 1,
+            round_number - 1,
             seed=self.league_state.start_date.day,
         )
         challenge_url = await self.geoguessr_client.create_challenge(
@@ -1713,7 +1714,7 @@ class BotManager:
         )
 
         await update.message.reply_text(
-            f"Practice round created: {challenge_url}\n"
+            f"Practice round created (R{round_number}): {challenge_url}\n"
             f"Format:\n{formatters.format_challenge_settings(challenge_settings)}",
             parse_mode="HTML",
         )
