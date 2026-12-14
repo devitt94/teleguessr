@@ -18,15 +18,16 @@ DIVERSE_COMPLETE_WORLD_MAP_ID = "5ff7033214a99c00012fe738"
 
 
 class ChallengeSettingsGenerator(Protocol):
-    def __call__(self, round_number: int) -> ChallengeSettings:
+    def __call__(self, round_number: int, seed: int | None = None) -> ChallengeSettings:
         """
         Generate challenge settings for a given round number.
+        :param seed: Optional seed for randomization, if applicable.
         """
         ...
 
 
 def classic_challenge_settings_generator(
-    round_number: int, number_of_locations: int = 5
+    round_number: int, number_of_locations: int = 5, seed: int | None = None
 ) -> ChallengeSettings:
     """
     Original challenge settings generator used in the first few leagues. Always returns the same settings.
@@ -43,8 +44,12 @@ def classic_challenge_settings_generator(
     )
 
 
-def mixed_challenge_settings_generator(round_number: int) -> ChallengeSettings:
+def mixed_challenge_settings_generator(
+    round_number: int, seed: int | None = None
+) -> ChallengeSettings:
     if round_number == 1:
+        if seed is not None:
+            random.seed(seed)
         map_id = random.choice(
             [
                 ARBITRARY_WORLD_MAP_ID,
@@ -80,7 +85,9 @@ def mixed_challenge_settings_generator(round_number: int) -> ChallengeSettings:
         )
 
 
-def test_challenge_settings_generator(round_number: int) -> ChallengeSettings:
+def test_challenge_settings_generator(
+    round_number: int, seed: int | None = None
+) -> ChallengeSettings:
     """
     Challenge settings generator for testing purposes.
     """

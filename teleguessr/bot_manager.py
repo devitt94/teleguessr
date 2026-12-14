@@ -358,7 +358,7 @@ class BotManager:
 
     async def __start_round(self, context: ContextTypes.DEFAULT_TYPE, chat_id: int):
         challenge_settings = self.challenge_settings_generator(
-            self.league_state.current_round_num
+            self.league_state.current_round_num, seed=self.league_state.start_date.day
         )
         challenge_url = await self.geoguessr_client.create_challenge(
             challenge_settings=challenge_settings
@@ -1705,7 +1705,8 @@ class BotManager:
         context: ContextTypes.DEFAULT_TYPE,
     ):
         challenge_settings = self.challenge_settings_generator(
-            self.league_state.current_round_num
+            self.league_state.current_round_num - 1,
+            seed=self.league_state.start_date.day,
         )
         challenge_url = await self.geoguessr_client.create_challenge(
             challenge_settings=challenge_settings
