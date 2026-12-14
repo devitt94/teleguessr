@@ -49,7 +49,7 @@ def mixed_challenge_settings_generator(
 ) -> ChallengeSettings:
     if round_number == 1:
         if seed is not None:
-            random.seed(seed)
+            random.seed(seed + 3)
         map_id = random.choice(
             [
                 ARBITRARY_WORLD_MAP_ID,
